@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="png" href="image.png">
+<link rel="stylesheet" href="Eastc.css">
+<link rel="stylesheet" href="Admin.css">
+<script src="https://kit.fontawesome.com/0b02f3592a.js" crossorigin="anonymous"></script>
+<title>EASTCSO - Admin</title>
+</head>
+<body>
+
+<header>
+    <div class="overlay"></div>
+    <div class="title">EASTC<br>Student Organization</div>
+    <div class="motto">Plan with Figures</div>
+    <img src="image.png" height="100px" class="leftlogo">
+</header>
+
+<nav class="navbar">
+    <ul>
+        <li><a href="index.html"><i class="fa-solid fa-house" style="color: rgb(9, 130, 225);"></i> Home</a></li>
+        <li><a href="Leaders.html">Leaders</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Event.html">Events</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li><a href="Announcement.html"><i class="fa-solid fa-bullhorn"></i> Announcements</a></li>
+        <li><a href="Admin.html" style="background: rgba(255,0,0,0.2);"><i class="fa-solid fa-lock"></i> Admin</a></li>
+    </ul>
+</nav>
+
+<!-- ========== LOGIN VIEW ========== -->
+<section class="login-hero" id="login-view">
+    <div class="login-hero-box">
+        <h1><i class="fa-solid fa-shield-halved"></i> Admin Portal</h1>
+        <p>Secure access for EASTCSO administrators</p>
+    </div>
+</section>
+
+<section class="login-section" id="login-section">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h2>Administrator Login</h2>
+            <p class="login-subtitle">Enter your credentials to access the dashboard</p>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link" onclick="showForgotModal()">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-login" id="login-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+            </form>
+            
+            <div class="login-footer">
+              
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== DASHBOARD VIEW (hidden until login) ========== -->
+<section class="admin-hero" id="dashboard-view" style="display:none;">
+    <div class="admin-hero-box">
+        <h1><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</h1>
+        <p>Manage announcements for the EASTC Student Organization</p>
+    </div>
+</section>
+
+<section class="admin-section" id="dashboard-section" style="display:none;">
+    <div class="admin-container">
+        <!-- Admin Bar -->
+        <div class="admin-bar">
+            <div class="admin-user">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Welcome, <strong id="admin-name">Admin</strong></span>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-total">0</span>
+                    <span class="stat-label">Total Announcements</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f39c12, #e67e22);"><i class="fa-solid fa-thumbtack"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-pinned">0</span>
+                    <span class="stat-label">Pinned</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-urgent">0</span>
+                    <span class="stat-label">Urgent</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #2ecc71, #27ae60);"><i class="fa-solid fa-calendar-day"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="stat-events">0</span>
+                    <span class="stat-label">Events</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Form Panel -->
+            <div class="form-panel">
+                <h2 id="form-title"><i class="fa-solid fa-pen-to-square"></i> Add New Announcement</h2>
+                <form id="ann-form" onsubmit="handleSubmit(event)">
+                    <input type="hidden" id="edit-id" value="">
+
+                    <div class="form-group">
+                        <label for="ann-title">Title <span class="required">*</span></label>
+                        <input type="text" id="ann-title" placeholder="Enter announcement title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ann-content">Content <span class="required">*</span></label>
+                        <textarea id="ann-content" rows="5" placeholder="Write the announcement details..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ann-category">Category <span class="required">*</span></label>
+                            <select id="ann-category" required>
+                                <option value="general">General</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="event">Event</option>
+                                <option value="academic">Academic</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ann-date">Date <span class="required">*</span></label>
+                            <input type="date" id="ann-date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ann-author">Posted By</label>
+                            <input type="text" id="ann-author" placeholder="e.g. President Office">
+                        </div>
+                        <div class="form-group">
+                            <label for="ann-event-date">Event Date (if applicable)</label>
+                            <input type="date" id="ann-event-date">
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="ann-pinned">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text"><i class="fa-solid fa-thumbtack"></i> Pin this announcement to the top</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i> Publish Announcement
+                    </button>
+                    <button type="button" class="btn-cancel" id="cancel-btn" onclick="resetForm()" style="display:none;">
+                        <i class="fa-solid fa-xmark"></i> Cancel Edit
+                    </button>
+                </form>
+            </div>
+
+            <!-- List Panel -->
+            <div class="list-panel">
+                <div class="list-header">
+                    <h2><i class="fa-solid fa-list"></i> All Announcements</h2>
+                    <button class="btn-new" onclick="resetForm()">
+                        <i class="fa-solid fa-plus"></i> New
+                    </button>
+                </div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="admin-search" placeholder="Search announcements..." oninput="renderAdminList()">
+                </div>
+                <div class="ann-list" id="admin-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Forgot Password Modal -->
+<div id="forgot-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeForgotModal()">&times;</span>
+        <div class="modal-icon" style="background: linear-gradient(135deg, hsl(194, 59%, 49%), hsl(210, 99%, 35%));">
+            <i class="fa-solid fa-key" style="color: white;"></i>
+        </div>
+        <h3>Reset Password</h3>
+        <p>Contact the IT department or email <strong>support@eastcso.ac.tz</strong> to reset your admin password.</p>
+        <button class="btn-modal-close" onclick="closeForgotModal()">Got it</button>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="delete-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h3>Delete Announcement?</h3>
+        <p>Are you sure you want to delete this announcement? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button class="btn-modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+            <button class="btn-modal-delete" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About EASTCSO</h3>
+            <p>The official students' organization of the Eastern Africa Statistical Training Centre, dedicated to student welfare and professional development.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Leaders.html">Organization</a></li>
+                <li><a href="Event.html">Events</a></li>
+                <li><a href="Services.html">Services</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>eastcso@eastc.ac.tz</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+255 712 345 678</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Changanyikeni, Dar es Salaam, Tanzania</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 EASTC Students Organization. All rights reserved.
+    </div>
+ </footer>
+<script src="Admin.js"></script>
+</body>
+</html>

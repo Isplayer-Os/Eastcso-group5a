@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" type="png" href="image.png">
+     <link rel="stylesheet" href="Eastc.css">
+     <link rel="stylesheet" href="Services.css">
+    <script src="https://kit.fontawesome.com/0b02f3592a.js" crossorigin="anonymous"></script>
+     <title>
+        EASTCSO - Services
+     </title>
+    </head>
+
+     <body>
+
+    <header>
+        <div class="overlay"></div>
+
+
+    <div class="title">
+    EASTC<br>
+     Student Organization
+    </div>
+    <div class="motto">
+    Plan with Figures
+    </div>
+   <img src="image.png" height="100px" class="leftlogo">
+    </header>
+
+        <nav class="navbar">
+    <ul>
+        <li> <a href="index.html"><i class="fa-solid fa-house fa-1.5x" style="color: rgb(9, 130, 225);"></i>Home</a></li>
+        <li> <a href="Leaders.html">Leaders</a></li>
+        <li> <a href="About.html">About Us</a></li>
+        <li> <a href="Event.html">Events</a></li>
+        <li> <a href="Services.html">Services</a></li>
+       <li> <a href="Announcement.html">Announcement</a></li>
+        <li><a href="Admin.html" style="background: rgba(255,0,0,0.2);"><i class="fa-solid fa-lock"></i> Admin</a></li>
+        
+    </ul>
+    </nav>
+
+    <section class="services-hero">
+        <div class="services-hero-box">
+            <h1>Student Services</h1>
+            <p>Comprehensive support services designed to enhance your academic journey and student life at EASTC.</p>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="services-container">
+            <div class="services-tabs">
+                <button class="tab-btn active" data-tab="academic">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Academic</span>
+                </button>
+                <button class="tab-btn" data-tab="career">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Career</span>
+                </button>
+                <button class="tab-btn" data-tab="welfare">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Welfare</span>
+                </button>
+                <button class="tab-btn" data-tab="social">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Social</span>
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Academic Tab -->
+                <div class="tab-panel active" id="academic">
+                    <div class="services-grid">
+                        <div class="service-card" data-service="tutoring">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <h3>Peer Tutoring</h3>
+                            <p>Free tutoring sessions led by senior students in statistics, mathematics, and computer science. Get help with coursework, assignments, and exam preparation.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mon-Fri, 4PM-6PM</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Library Study Room</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('tutoring')">Request Tutoring</button>
+                        </div>
+
+                        <div class="service-card" data-service="library">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-book"></i>
+                            </div>
+                            <h3>Library Support</h3>
+                            <p>Assistance with research, access to statistical databases, SPSS/R software support, and guidance on academic writing and referencing.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Daily, 8AM-8PM</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Main Library</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('library')">Learn More</button>
+                        </div>
+
+                        <div class="service-card" data-service="workshops">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <h3>Software Workshops</h3>
+                            <p>Hands-on training in SPSS, R, Python, Stata, and Excel for data analysis. Regular workshops throughout the semester.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Saturdays, 9AM-12PM</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Computer Lab 2</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('workshops')">Register</button>
+                        </div>
+
+                        <div class="service-card" data-service="research">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <h3>Research Assistance</h3>
+                            <p>Support for student research projects including methodology design, data collection guidance, and analysis support.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> By Appointment</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Research Office</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('research')">Book Session</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Tab -->
+                <div class="tab-panel" id="career">
+                    <div class="services-grid">
+                        <div class="service-card" data-service="career-counseling">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-compass"></i>
+                            </div>
+                            <h3>Career Counseling</h3>
+                            <p>One-on-one sessions with career advisors to explore career paths in statistics, data science, and related fields.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Wed & Fri, 2PM-5PM</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Career Center</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('career-counseling')">Book Session</button>
+                        </div>
+
+                        <div class="service-card" data-service="internships">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <h3>Internship Placement</h3>
+                            <p>Connect with government agencies, NGOs, and private sector partners for internship and attachment opportunities.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Ongoing</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Career Office</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('internships')">View Opportunities</button>
+                        </div>
+
+                        <div class="service-card" data-service="cv">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+                            <h3>CV & Interview Prep</h3>
+                            <p>Professional CV writing workshops, mock interviews, and portfolio development for job applications.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Monthly Workshops</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Seminar Hall</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('cv')">Register</button>
+                        </div>
+
+                        <div class="service-card" data-service="networking">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <h3>Networking Events</h3>
+                            <p>Industry meetups, alumni connections, and professional networking opportunities with statistical organizations.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Quarterly</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Conference Hall</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('networking')">View Calendar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welfare Tab -->
+                <div class="tab-panel" id="welfare">
+                    <div class="services-grid">
+                        <div class="service-card" data-service="health">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <h3>Health Services</h3>
+                            <p>Access to campus health center, mental health counseling, and wellness programs for all students.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> 24/7 Emergency</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Health Center</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('health')">Learn More</button>
+                        </div>
+
+                        <div class="service-card" data-service="accommodation">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-house-chimney"></i>
+                            </div>
+                            <h3>Accommodation Support</h3>
+                            <p>Assistance with hostel applications, off-campus housing information, and roommate matching services.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Office Hours</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Student Affairs</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('accommodation')">Get Help</button>
+                        </div>
+
+                        <div class="service-card" data-service="financial">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <h3>Financial Aid Info</h3>
+                            <p>Guidance on scholarships, bursaries, student loans, and part-time work opportunities on campus.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Mon-Thu, 9AM-3PM</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Finance Office</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('financial')">Apply Now</button>
+                        </div>
+
+                        <div class="service-card" data-service="counseling">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <h3>Counseling Services</h3>
+                            <p>Confidential counseling for academic stress, personal issues, and adjustment to student life.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> By Appointment</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Counseling Center</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('counseling')">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Tab -->
+                <div class="tab-panel" id="social">
+                    <div class="services-grid">
+                        <div class="service-card" data-service="clubs">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-puzzle-piece"></i>
+                            </div>
+                            <h3>Student Clubs</h3>
+                            <p>Join various clubs including Statistics Club, Data Science Society, Debate Club, and Cultural Groups.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Weekly Meetings</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Various Venues</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('clubs')">View Clubs</button>
+                        </div>
+
+                        <div class="service-card" data-service="sports">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-futbol"></i>
+                            </div>
+                            <h3>Sports & Recreation</h3>
+                            <p>Access to sports facilities, intramural leagues, fitness programs, and outdoor adventure activities.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Daily, 4PM-8PM</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Sports Complex</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('sports')">Join Team</button>
+                        </div>
+
+                        <div class="service-card" data-service="events">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-calendar-star"></i>
+                            </div>
+                            <h3>Social Events</h3>
+                            <p>Cultural festivals, movie nights, talent shows, and social gatherings throughout the academic year.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Monthly</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Student Center</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('events')">View Events</button>
+                        </div>
+
+                        <div class="service-card" data-service="volunteer">
+                            <div class="service-icon">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <h3>Volunteer Programs</h3>
+                            <p>Community service opportunities, outreach programs, and social impact projects in the local community.</p>
+                            <div class="service-meta">
+                                <span><i class="fa-solid fa-clock"></i> Flexible</span>
+                                <span><i class="fa-solid fa-location-dot"></i> Community Office</span>
+                            </div>
+                            <button class="service-btn" onclick="requestService('volunteer')">Sign Up</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-request-section">
+        <div class="request-container">
+            <h2>Need a Specific Service?</h2>
+            <p>Can't find what you're looking for? Submit a service request and we'll connect you with the right resources.</p>
+            <button class="request-btn" onclick="showServiceRequestForm()">Submit Request</button>
+        </div>
+    </section>
+
+    <div id="service-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeServiceModal()">&times;</span>
+            <h2>Service Request</h2>
+            <form id="service-form" onsubmit="submitServiceRequest(event)">
+                <div class="form-group">
+                    <label for="service-name">Your Name</label>
+                    <input type="text" id="service-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="service-email">Email</label>
+                    <input type="email" id="service-email" required placeholder="your.email@eastc.ac.tz">
+                </div>
+                <div class="form-group">
+                    <label for="service-type">Service Type</label>
+                    <select id="service-type" required>
+                        <option value="">Select a service</option>
+                        <option value="tutoring">Peer Tutoring</option>
+                        <option value="career">Career Counseling</option>
+                        <option value="health">Health Services</option>
+                        <option value="accommodation">Accommodation</option>
+                        <option value="financial">Financial Aid</option>
+                        <option value="counseling">Counseling</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="service-message">Details</label>
+                    <textarea id="service-message" rows="4" required placeholder="Describe what you need..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    </body>
+ <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About EASTCSO</h3>
+            <p>The official students' organization of the Eastern Africa Statistical Training Centre, dedicated to student welfare and professional development.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Leaders.html">Organization</a></li>
+                <li><a href="Event.html">Events</a></li>
+                <li><a href="Services.html">Services</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>eastcso@eastc.ac.tz</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+255 712 345 678</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Changanyikeni, Dar es Salaam, Tanzania</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 EASTC Students Organization. All rights reserved.
+    </div>
+ </footer>   
+ <script src="Services.js"></script>
+</html>

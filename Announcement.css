@@ -1,0 +1,240 @@
+/* Announcements Page Styles */
+
+.ann-hero {
+    background-image: url(student.jpeg);
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.ann-hero-box {
+    position: relative;
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.7);
+    color: aliceblue;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    max-width: 700px;
+    margin: 0 20px;
+}
+
+.ann-hero-box h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.ann-hero-box h1 i {
+    color: hsl(59, 100%, 61%);
+    margin-right: 10px;
+}
+
+.ann-hero-box p {
+    font-size: clamp(14px, 2vw, 18px);
+    color: #ddd;
+}
+
+.ann-section {
+    padding: 60px 20px;
+    background: linear-gradient(to bottom, hsl(210, 17%, 98%), hsl(0, 0%, 100%));
+    min-height: 400px;
+}
+
+.ann-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Filters */
+.ann-filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.ann-filter {
+    padding: 10px 25px;
+    background: white;
+    border: 2px solid hsl(194, 59%, 49%);
+    color: hsl(194, 59%, 49%);
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.ann-filter:hover,
+.ann-filter.active {
+    background: hsl(194, 59%, 49%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Grid */
+.ann-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 25px;
+}
+
+/* Card */
+.ann-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid hsl(0, 0%, 93%);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: cardFadeIn 0.5s ease forwards;
+}
+
+@keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ann-card:nth-child(1) { animation-delay: 0.05s; }
+.ann-card:nth-child(2) { animation-delay: 0.1s; }
+.ann-card:nth-child(3) { animation-delay: 0.15s; }
+.ann-card:nth-child(4) { animation-delay: 0.2s; }
+.ann-card:nth-child(5) { animation-delay: 0.25s; }
+.ann-card:nth-child(6) { animation-delay: 0.3s; }
+
+.ann-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: hsl(194, 59%, 49%);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s;
+}
+
+.ann-card:hover::before {
+    transform: scaleY(1);
+}
+
+.ann-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.ann-card.urgent::before { background: #e74c3c; }
+.ann-card.event::before { background: #f39c12; }
+.ann-card.academic::before { background: #2ecc71; }
+
+.ann-pinned {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #f39c12;
+    font-size: 18px;
+}
+
+.ann-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.badge-general { background: #e3f2fd; color: #1976d2; }
+.badge-urgent { background: #ffebee; color: #c62828; }
+.badge-event { background: #fff3e0; color: #e65100; }
+.badge-academic { background: #e8f5e9; color: #2e7d32; }
+
+.ann-card h3 {
+    color: hsl(210, 99%, 35%);
+    font-size: 18px;
+    margin-bottom: 10px;
+    padding-right: 30px;
+}
+
+.ann-card p {
+    color: hsl(0, 0%, 40%);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.ann-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid hsl(0, 0%, 93%);
+    padding-top: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ann-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ann-meta i {
+    color: hsl(194, 59%, 49%);
+}
+
+.ann-event-date {
+    margin-top: 8px;
+    font-size: 12px;
+    color: hsl(194, 59%, 49%);
+    font-weight: 600;
+}
+
+/* Empty State */
+.ann-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: hsl(0, 0%, 60%);
+}
+
+.ann-empty i {
+    font-size: 60px;
+    margin-bottom: 15px;
+    opacity: 0.4;
+}
+
+.ann-empty p {
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ann-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ann-filters {
+        gap: 8px;
+    }
+
+    .ann-filter {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+}

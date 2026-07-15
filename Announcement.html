@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="png" href="image.png">
+<link rel="stylesheet" href="Eastc.css">
+<link rel="stylesheet" href="Announcement.css">
+<script src="https://kit.fontawesome.com/0b02f3592a.js" crossorigin="anonymous"></script>
+<title>EASTCSO - Announcements</title>
+</head>
+<body>
+
+<header>
+    <div class="overlay"></div>
+    <div class="title">EASTC<br>Student Organization</div>
+    <div class="motto">Plan with Figures</div>
+    <img src="image.png" height="100px" class="leftlogo">
+</header>
+
+<nav class="navbar">
+    <ul>
+        <li><a href="index.html"><i class="fa-solid fa-house" style="color: rgb(9, 130, 225);"></i> Home</a></li>
+        <li><a href="Leaders.html">Leaders</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Event.html">Events</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li> <a href="Announcement.html">Announcement</a></li>
+        <li><a href="Admin.html" style="background: rgba(255,0,0,0.2);"><i class="fa-solid fa-lock"></i> Admin</a></li>
+        
+    </ul>
+</nav>
+
+<section class="ann-hero">
+    <div class="ann-hero-box">
+        <h1><i class="fa-solid fa-bullhorn"></i> Announcements</h1>
+        <p>Stay updated with the latest news, events, and important notices from EASTCSO</p>
+    </div>
+</section>
+
+<section class="ann-section">
+    <div class="ann-container">
+        <div class="ann-filters">
+            <button class="ann-filter active" data-filter="all" onclick="filterAnnouncements('all', this)">All</button>
+            <button class="ann-filter" data-filter="general" onclick="filterAnnouncements('general', this)">General</button>
+            <button class="ann-filter" data-filter="urgent" onclick="filterAnnouncements('urgent', this)">Urgent</button>
+            <button class="ann-filter" data-filter="event" onclick="filterAnnouncements('event', this)">Events</button>
+            <button class="ann-filter" data-filter="academic" onclick="filterAnnouncements('academic', this)">Academic</button>
+        </div>
+
+        <div class="ann-grid" id="ann-grid">
+            <!-- Announcements loaded from localStorage -->
+        </div>
+
+        <div class="ann-empty" id="ann-empty" style="display:none;">
+            <i class="fa-solid fa-inbox"></i>
+            <p>No announcements found.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About EASTCSO</h3>
+            <p>The official students' organization of the Eastern Africa Statistical Training Centre, dedicated to student welfare and professional development.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Leaders.html">Organization</a></li>
+                <li><a href="Event.html">Events</a></li>
+                <li><a href="Services.html">Services</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>eastcso@eastc.ac.tz</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+255 712 345 678</span>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Changanyikeni, Dar es Salaam, Tanzania</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 EASTC Students Organization. All rights reserved.
+    </div>
+ </footer>
+<script src="Announcement.js"></script>
+</body>
+</html>
